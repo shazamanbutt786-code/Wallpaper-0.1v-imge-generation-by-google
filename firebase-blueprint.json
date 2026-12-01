@@ -1,0 +1,162 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile with AI generation credit balance and Pro entitlement state.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown on prompt submissions."
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional user email address."
+        },
+        "aiCredits": {
+          "type": "integer",
+          "description": "Remaining AI wallpaper generation credits."
+        },
+        "proActive": {
+          "type": "boolean",
+          "description": "Whether the user has an active Google Play Pro subscription."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "aiCredits", "proActive", "createdAt", "updatedAt"]
+    },
+    "WallpaperRecord": {
+      "title": "WallpaperRecord",
+      "description": "Metadata for a user's AI-generated or upscaled wallpaper stored locally on device.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short wallpaper title."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "Prompt used to generate the wallpaper, if AI-generated."
+        },
+        "category": {
+          "type": "string",
+          "description": "Wallpaper category tag."
+        },
+        "localFileName": {
+          "type": "string",
+          "description": "Local file name inside app-private wallpapers directory."
+        },
+        "width": {
+          "type": "integer",
+          "description": "Image width in pixels."
+        },
+        "height": {
+          "type": "integer",
+          "description": "Image height in pixels."
+        },
+        "upscaled": {
+          "type": "boolean",
+          "description": "Whether the wallpaper was processed through the offline upscaler."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "title", "prompt", "category", "localFileName", "width", "height", "upscaled", "createdAt", "updatedAt"]
+    },
+    "PromptItem": {
+      "title": "PromptItem",
+      "description": "AI prompt template either curated by admin, private to a user, or submitted for admin approval.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the prompt author."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Display name of the prompt author."
+        },
+        "title": {
+          "type": "string",
+          "description": "Concise title of the prompt."
+        },
+        "promptText": {
+          "type": "string",
+          "description": "Full prompt instructions for image generation."
+        },
+        "category": {
+          "type": "string",
+          "description": "Prompt category such as Abstract, Landscapes, Cyberpunk, Minimal."
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["9:16", "1:1", "3:4", "16:9"],
+          "description": "Recommended wallpaper aspect ratio."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["private", "pending", "published", "rejected"],
+          "description": "Moderation lifecycle status."
+        },
+        "officialAdmin": {
+          "type": "boolean",
+          "description": "True when published as an official admin prompt."
+        },
+        "usageCount": {
+          "type": "integer",
+          "description": "Number of times users applied this prompt."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["authorId", "authorName", "title", "promptText", "category", "aspectRatio", "status", "officialAdmin", "usageCount", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user profile and AI credit/Pro state."
+    },
+    "/users/{userId}/wallpapers/{wallpaperId}": {
+      "schema": { "$ref": "#/entities/WallpaperRecord" },
+      "description": "User's personal wallpaper creation metadata."
+    },
+    "/prompts/{promptId}": {
+      "schema": { "$ref": "#/entities/PromptItem" },
+      "description": "Admin curated prompt library and user-submitted prompts."
+    }
+  }
+}

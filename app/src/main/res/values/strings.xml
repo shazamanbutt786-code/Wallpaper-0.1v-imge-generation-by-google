@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Lumina Walls</string>
+    <string name="app_tagline">AI Wallpaper Studio &amp; Offline 4K Upscaler</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="signing_in">Signing in…</string>
+    <string name="continue_as_guest">Continue as Guest</string>
+    <string name="guest_badge">GUEST</string>
+    <string name="nav_explore">Gallery</string>
+    <string name="nav_create">AI Studio</string>
+    <string name="nav_upscale">Upscaler</string>
+    <string name="nav_prompts">Prompts</string>
+    <string name="set_wallpaper_home">Home Screen</string>
+    <string name="set_wallpaper_lock">Lock Screen</string>
+    <string name="set_wallpaper_both">Home &amp; Lock Screen</string>
+    <string name="upscale_offline_badge">100% Offline Engine</string>
+    <string name="play_billing_policy_note">Digital subscriptions and credit packs use Google Play Billing in compliance with Google Play Payments Policy.</string>
+    <string name="free_public_ai_badge">Gemini AI • No Key Needed</string>
+    <string name="prompt_copied">Prompt copied to clipboard</string>
+</resources>
